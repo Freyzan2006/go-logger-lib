@@ -12,4 +12,6 @@ type Logger interface {
 	Warnf(format string, v ...interface{})
 	Errorf(format string, v ...interface{})
 	Fatalf(format string, v ...interface{})
+
+	Printf(format string, v ...interface{})
 }
