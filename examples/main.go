@@ -10,5 +10,4 @@ func main() {
 	log.Warn("Warn message")
 	log.Error("Error message")
 	log.Fatal("Fatal message")
-	
 }
