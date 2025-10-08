@@ -11,5 +11,12 @@ Go Logger Lib - библиотека для логирования в Go. Обо
 go get github.com/Freyzan2006/go-logger-lib
 ```
 
-# Пример использования
-![Пример](./public/example.png)
+# Примеры использования
+
+*I. С модом dev*
+![Пример](./public/example1/1.png)
+![Результат](./public/example1/2.png)
+
+*II. С модом prod*
+![Пример](./public/example2/1.png)
+![Результат](./public/example2/2.png)

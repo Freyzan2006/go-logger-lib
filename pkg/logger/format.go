@@ -12,16 +12,27 @@ import (
 )
 
 
-// Цвета ANSI для консоли
-var (
-	colorReset  = "\033[0m"
-	colorRed    = "\033[31m"
-	colorYellow = "\033[33m"
-	colorBlue   = "\033[36m"
-	colorGreen  = "\033[32m"
-)
 
 
+// Форматирование логов
+func (l *loggerConfig) commonFormatLog(level string, msg string, file string, line int) string {
+	timestamp := time.Now().Format("2006-01-02 15:04:05")
+
+	var formatted string;
+	switch l.mode {
+	case ModeDev:
+		formatted = fmt.Sprintf(
+			"[PID:%s] [%s] [%-5s] [%s] %s (%s:%d)",
+			l.instanceID, l.mode, level, timestamp, msg, file, line,
+		)
+	case ModeProd:
+		formatted = fmt.Sprintf(
+			"[PID:%s] [%s] [%-5s] [%s] %s",
+			l.instanceID, l.mode, level, timestamp, msg,
+		)
+	}
+	return formatted
+}
 
 // общий метод логирования
 func (l *loggerConfig) log(level string, color string, v ...interface{}) {
@@ -39,11 +50,25 @@ func (l *loggerConfig) log(level string, color string, v ...interface{}) {
 	}
 
 	msg := fmt.Sprint(v...)
-	timestamp := time.Now().Format("2006-01-02 15:04:05")
-	formatted := fmt.Sprintf(
-		"[PID:%s] [%s] [%-5s] [%s] %s (%s:%d)",
-		l.instanceID, l.mode, level, timestamp, msg, file, line,
-	)
+	// timestamp := time.Now().Format("2006-01-02 15:04:05")
+
+
+	// var formatted string;
+	// switch l.mode {
+	// case ModeDev:
+	// 	formatted = fmt.Sprintf(
+	// 		"[PID:%s] [%s] [%-5s] [%s] %s (%s:%d)",
+	// 		l.instanceID, l.mode, level, timestamp, msg, file, line,
+	// 	)
+	// case ModeProd:
+	// 	formatted = fmt.Sprintf(
+	// 		"[PID:%s] [%s] [%-5s] [%s] %s",
+	// 		l.instanceID, l.mode, level, timestamp, msg,
+	// 	)
+	// }
+
+	formatted := l.commonFormatLog(level, msg, file, line);
+
 
 	// Печать в консоль с цветом
 	fmt.Println(color + formatted + colorReset)
@@ -68,11 +93,7 @@ func (l *loggerConfig) logf(level string, color string, format string, v ...inte
 	}
 
 	msg := fmt.Sprintf(format, v...)
-	timestamp := time.Now().Format("2006-01-02 15:04:05")
-	formatted := fmt.Sprintf(
-		"[PID:%s] [%s] [%-5s] [%s] %s (%s:%d)",
-		l.instanceID, l.mode, level, timestamp, msg, file, line,
-	)
+	formatted := l.commonFormatLog(level, msg, file, line);
 
 	// Цветная печать в консоль
 	fmt.Println(color + formatted + colorReset)
