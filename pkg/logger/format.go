@@ -1,18 +1,12 @@
-package logger 
+package logger
 
 import (
 	"fmt"
+	"path/filepath"
 	"runtime"
+	"strings"
 	"time"
 )
-
-import (
-	"path/filepath"
-	"strings"
-)
-
-
-
 
 // Форматирование логов
 func (l *loggerConfig) commonFormatLog(level string, msg string, file string, line int) string {
@@ -48,6 +42,7 @@ func (l *loggerConfig) log(level string, color string, v ...interface{}) {
 			file = filepath.Base(file) // fallback: только имя файла
 		}
 	}
+
 
 	msg := fmt.Sprint(v...)
 	// timestamp := time.Now().Format("2006-01-02 15:04:05")

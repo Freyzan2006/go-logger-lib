@@ -1,9 +1,12 @@
-package main 
+package main
 
-import "github.com/Freyzan2006/go-logger-lib/pkg/logger"
+import (
+	"github.com/Freyzan2006/go-logger-lib/pkg/logger"
+)
 
 func main() {
-	log := logger.New("logs", logger.LevelDebug, "internal", logger.ModeProd)
+	log := logger.New("logs", logger.LevelDebug, logger.ModeProd)
+	
 	log.Printf("Printf message")
 	log.Debug("Debug message")
 	log.Info("Info message")

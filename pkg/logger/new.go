@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"log"
 	"os"
+
+	"github.com/Freyzan2006/go-logger-lib/internal/core"
 )
 
 type loggerConfig struct {
@@ -22,7 +24,11 @@ type loggerConfig struct {
 // level - уровень логирования
 // projectRoot - корневая директория проекта(для корректного отображения путей)
 // mode - режим работы
-func New(filePath string, level Level, projectRoot string, mode Mode) Logger {
+func New(filePath string, level Level, mode Mode) Logger {
+	p := core.NewPathSelf();
+	projectRoot := p.GetCurrentDictName();
+	
+
 	f, err := os.OpenFile(filePath + ".log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
 	if err != nil {
 		panic(fmt.Sprintf("При открытии лог-файла: %v", err))
