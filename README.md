@@ -20,3 +20,6 @@ go get github.com/Freyzan2006/go-logger-lib
 *II. С модом prod*
 ![Пример](./public/example2/1.png)
 ![Результат](./public/example2/2.png)
+
+*III. Без сохранения логов*
+![Пример](./public/example3/1.png)

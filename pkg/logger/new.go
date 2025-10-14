@@ -28,10 +28,15 @@ func New(filePath string, level Level, mode Mode) Logger {
 	p := core.NewPathSelf();
 	projectRoot := p.GetCurrentDictName();
 	
-
-	f, err := os.OpenFile(filePath + ".log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
-	if err != nil {
-		panic(fmt.Sprintf("При открытии лог-файла: %v", err))
+	var (
+		f *os.File
+		err error
+	)
+	if len(filePath) != 0 {
+		f, err = os.OpenFile(filePath + ".log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+		if err != nil {
+			panic(fmt.Sprintf("При открытии лог-файла: %v", err))
+		}
 	}
 
 	instanceID := fmt.Sprintf("%d", os.Getpid())
